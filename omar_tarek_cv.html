@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="السيرة الذاتية لعمر طارق عبد الجواد محمد، متخصص في حجز تذاكر الطيران والسياحة ونظام أماديوس Amadeus GDS.">
+  <meta name="author" content="عمر طارق عبد الجواد محمد">
+  <meta name="theme-color" content="#071a35">
+  <title>عمر طارق عبد الجواد محمد | حجز طيران وسياحة</title>
+  <style>
+    :root {
+      --navy: #071a35;
+      --navy-2: #0c2b50;
+      --navy-3: #123d68;
+      --gold: #e7b955;
+      --gold-light: #ffda83;
+      --ink: #17253a;
+      --muted: #64748b;
+      --paper: #f4f7fb;
+      --white: #fff;
+      --line: rgba(231,185,85,.28);
+      --shadow: 0 14px 36px rgba(4,20,42,.13);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.85;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1160px, calc(100% - 36px)); margin-inline: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(7,26,53,.96); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { display: flex; align-items: center; gap: 11px; color: white; font-weight: 800; white-space: nowrap; }
+    .brand-mark { color: var(--gold); font-size: 31px; line-height: 1; }
+    .brand small { display: block; color: var(--gold-light); font-size: 11px; letter-spacing: .5px; }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { color: #eef4ff; font-size: 13px; font-weight: 700; transition: color .2s; }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-actions { display: flex; gap: 8px; }
+    .icon-btn {
+      border: 1px solid rgba(255,255,255,.2); color: white; background: transparent;
+      border-radius: 10px; padding: 8px 11px; cursor: pointer; font-size: 12px;
+    }
+    .icon-btn:hover { border-color: var(--gold); color: var(--gold-light); }
+    .menu-toggle { display: none; }
+    .hero {
+      color: white; overflow: hidden; position: relative;
+      background:
+        radial-gradient(ellipse at 12% 110%, rgba(45,112,168,.48), transparent 42%),
+        radial-gradient(ellipse at 88% 15%, rgba(27,91,145,.42), transparent 36%),
+        linear-gradient(120deg, #06172e 0%, #0a2c52 54%, #06172e 100%);
+      border-bottom: 3px solid var(--gold);
+    }
+    .hero::before {
+      content: "✈"; position: absolute; left: 5%; top: 18px;
+      color: rgba(231,185,85,.18); font-size: clamp(100px, 19vw, 230px);
+      transform: rotate(-12deg); pointer-events: none;
+    }
+    .hero::after {
+      content: ""; position: absolute; width: 430px; height: 430px; border: 1px solid rgba(231,185,85,.18);
+      border-radius: 50%; left: -160px; bottom: -310px; box-shadow: 0 0 0 35px rgba(231,185,85,.035), 0 0 0 75px rgba(231,185,85,.025);
+    }
+    .hero-inner { min-height: 315px; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 28px; padding-block: 48px; position: relative; z-index: 1; }
+    .eyebrow { color: var(--gold-light); font-weight: 700; font-size: 13px; letter-spacing: .7px; }
+    h1 { margin: 8px 0 7px; font-size: clamp(28px, 4vw, 45px); line-height: 1.35; }
+    .hero-role { color: var(--gold-light); font-size: clamp(17px, 2.1vw, 23px); font-weight: 800; margin: 0 0 12px; }
+    .hero-desc { color: #d9e7f7; max-width: 650px; margin: 0 0 23px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+      border-radius: 11px; padding: 10px 17px; font-weight: 800; font-size: 13px;
+      border: 1px solid var(--gold); cursor: pointer; transition: transform .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #17243a; }
+    .btn-outline { color: white; background: transparent; }
+    .hero-art { display: grid; place-items: center; min-height: 220px; position: relative; }
+    .globe {
+      width: min(245px, 65vw); aspect-ratio: 1; border-radius: 50%;
+      display: grid; place-items: center; font-size: 104px;
+      background: radial-gradient(circle at 32% 27%, #285b88, #0b2544 62%, #06152a 72%);
+      border: 2px solid rgba(231,185,85,.75);
+      box-shadow: 0 0 0 13px rgba(231,185,85,.07), 0 0 55px rgba(61,137,196,.28), inset -20px -18px 40px rgba(0,0,0,.4);
+    }
+    .orbit { position: absolute; width: 310px; height: 95px; border: 2px solid var(--gold); border-left-color: transparent; border-right-color: transparent; border-radius: 50%; transform: rotate(-22deg); }
+    .orbit-plane { position: absolute; top: 25px; right: 18%; color: var(--gold-light); font-size: 40px; transform: rotate(-12deg); }
+    .contact-strip { background: var(--navy); color: white; border-bottom: 1px solid var(--line); }
+    .contact-items { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding-block: 14px; }
+    .contact-item { display: flex; align-items: center; justify-content: center; gap: 9px; font-size: 13px; min-width: 0; }
+    .contact-item .symbol { color: var(--gold); font-size: 18px; }
+    .contact-item a { overflow-wrap: anywhere; }
+    main { padding-block: 34px 50px; }
+    .section-heading { display: flex; align-items: center; gap: 11px; margin: 0 0 17px; color: var(--navy); font-size: 22px; }
+    .section-heading::after { content: ""; height: 2px; flex: 1; background: linear-gradient(90deg, transparent, var(--gold)); }
+    .section-heading span { color: #bd8b2e; font-size: 22px; }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
+    .card {
+      background: var(--white); border: 1px solid #e4eaf2; border-radius: 17px;
+      padding: 22px; box-shadow: var(--shadow); min-width: 0;
+    }
+    .card h3 { color: var(--navy); margin: 0 0 10px; font-size: 17px; }
+    .card p { margin: 0; }
+    .span-12 { grid-column: span 12; }
+    .span-8 { grid-column: span 8; }
+    .span-7 { grid-column: span 7; }
+    .span-6 { grid-column: span 6; }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+    .lead { color: #40516a; font-size: 15px; }
+    .degree-title { font-size: 19px; font-weight: 800; color: var(--navy); }
+    .subtle { color: var(--muted); font-size: 13px; }
+    .facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-top: 16px; }
+    .fact { background: #f4f7fb; border-right: 3px solid var(--gold); border-radius: 8px; padding: 9px 12px; font-size: 13px; }
+    .fact b { color: var(--navy); }
+    .timeline { display: grid; gap: 12px; }
+    .timeline-item { position: relative; padding: 0 17px 12px 0; border-right: 2px solid #e6c77f; }
+    .timeline-item::before { content: ""; position: absolute; right: -6px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px #fff2d4; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item strong { display: block; color: var(--navy); }
+    .timeline-item .meta { color: var(--muted); font-size: 12px; }
+    .grade { display: inline-block; color: #815d17; background: #fff4d9; padding: 1px 8px; border-radius: 20px; font-size: 11px; font-weight: 800; margin-top: 4px; }
+    .list { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
+    .list li { position: relative; padding-right: 23px; font-size: 14px; color: #40516a; }
+    .list li::before { content: "✓"; position: absolute; right: 0; color: #b8872b; font-weight: 900; }
+    .language-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #edf0f5; }
+    .language-row:last-child { border-bottom: 0; }
+    .language-row strong { color: var(--navy); }
+    .language-row span { color: var(--muted); font-size: 13px; text-align: left; }
+    .course-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .course-columns > div + div { border-right: 1px solid #e5eaf1; padding-right: 20px; }
+    .course-title { font-weight: 800; color: var(--navy); margin-bottom: 7px; }
+    .footer-cta {
+      margin-top: 25px; border-radius: 18px; padding: 25px 28px;
+      background: linear-gradient(110deg, #06172e, #123d68); color: white;
+      display: flex; justify-content: space-between; align-items: center; gap: 18px;
+      border: 1px solid rgba(231,185,85,.6); box-shadow: var(--shadow);
+    }
+    .footer-cta h2 { margin: 0 0 5px; color: var(--gold-light); font-size: 21px; }
+    .footer-cta p { margin: 0; color: #d6e2f0; font-size: 13px; }
+    footer { text-align: center; color: #75849a; font-size: 12px; padding: 18px; }
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    [data-en] { display: none; }
+    body.english { direction: ltr; }
+    body.english [data-ar] { display: none !important; }
+    body.english [data-en] { display: initial; }
+    body.english .section-heading { direction: ltr; }
+    body.english .fact { border-right: 0; border-left: 3px solid var(--gold); }
+    body.english .timeline-item { padding: 0 0 12px 17px; border-right: 0; border-left: 2px solid #e6c77f; }
+    body.english .timeline-item::before { right: auto; left: -6px; }
+    body.english .list li { padding-right: 0; padding-left: 23px; }
+    body.english .list li::before { right: auto; left: 0; }
+    body.english .language-row span { text-align: right; }
+    body.english .course-columns > div + div { border-right: 0; border-left: 1px solid #e5eaf1; padding-right: 0; padding-left: 20px; }
+    @media (max-width: 900px) {
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 12px; }
+      .hero-inner { grid-template-columns: 1fr .55fr; }
+      .span-8, .span-7, .span-5, .span-4 { grid-column: span 6; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 26px, 560px); }
+      .nav { min-height: 64px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        display: none; position: absolute; top: 64px; right: 0; left: 0;
+        padding: 14px 22px 18px; background: #071a35; border-bottom: 1px solid var(--line);
+        flex-direction: column; align-items: stretch; gap: 10px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 7px 0; }
+      .brand { font-size: 14px; }
+      .brand-mark { font-size: 26px; }
+      .hero-inner { grid-template-columns: 1fr; text-align: center; padding-block: 37px 27px; gap: 12px; }
+      .hero-art { min-height: 145px; grid-row: 1; }
+      .globe { width: 135px; font-size: 60px; }
+      .orbit { width: 190px; height: 60px; }
+      .orbit-plane { font-size: 28px; top: 7px; }
+      .hero-buttons { justify-content: center; }
+      .contact-items { grid-template-columns: 1fr 1fr; gap: 10px 5px; }
+      .contact-item { justify-content: flex-start; font-size: 11px; }
+      main { padding-top: 25px; }
+      .span-12, .span-8, .span-7, .span-6, .span-5, .span-4 { grid-column: span 12; }
+      .card { padding: 18px; }
+      .facts { grid-template-columns: 1fr; }
+      .course-columns { grid-template-columns: 1fr; gap: 12px; }
+      .course-columns > div + div { border-right: 0; border-top: 1px solid #e5eaf1; padding: 12px 0 0; }
+      body.english .course-columns > div + div { border-left: 0; border-top: 1px solid #e5eaf1; padding: 12px 0 0; }
+      .footer-cta { align-items: flex-start; flex-direction: column; padding: 21px; }
+    }
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: white; color: #111; font-size: 10pt; }
+      .topbar, .hero-buttons, .nav-actions, .footer-cta .btn, footer { display: none !important; }
+      .hero { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .hero-inner { min-height: 160px; padding: 20px; grid-template-columns: 1fr .3fr; }
+      .hero-art { min-height: 120px; }
+      .globe { width: 110px; font-size: 50px; }
+      .orbit { display: none; }
+      .contact-strip, .card { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .contact-items { padding: 8px 0; }
+      main { padding: 16px 0; }
+      .grid { gap: 9px; }
+      .card { box-shadow: none; padding: 12px; break-inside: avoid; }
+      .section-heading { margin-bottom: 8px; font-size: 15pt; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      a { text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="العودة إلى الرئيسية">
+        <span class="brand-mark">✈</span>
+        <span>عمر طارق<small>السفر والطيران والسياحة</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="التنقل الرئيسي">
+        <a href="#home" data-ar>الرئيسية</a><a href="#home" data-en>Home</a>
+        <a href="#about" data-ar>نبذة عني</a><a href="#about" data-en>About</a>
+        <a href="#education" data-ar>المؤهل الدراسي</a><a href="#education" data-en>Education</a>
+        <a href="#certificates" data-ar>الشهادات</a><a href="#certificates" data-en>Certificates</a>
+        <a href="#skills" data-ar>المهارات</a><a href="#skills" data-en>Skills</a>
+        <a href="#contact" data-ar>التواصل</a><a href="#contact" data-en>Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="langBtn" type="button" aria-label="تغيير اللغة">English</button>
+        <button class="icon-btn menu-toggle" id="menuBtn" type="button" aria-label="فتح القائمة">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container hero-inner">
+      <div>
+        <div class="eyebrow" data-ar>السيرة الذاتية المهنية</div>
+        <div class="eyebrow" data-en>PROFESSIONAL PROFILE</div>
+        <h1 data-ar>عمر طارق عبد الجواد محمد</h1>
+        <h1 data-en>Omar Tarek Abdel Gawad Mohamed</h1>
+        <p class="hero-role" data-ar>موظف حجز تذاكر طيران وسياحة</p>
+        <p class="hero-role" data-en>Airline Ticketing &amp; Tourism Specialist</p>
+        <p class="hero-desc" data-ar>متخصص في نظام أماديوس (Amadeus GDS) — خلفية أكاديمية في إدارة شركات الطيران، وشهادات تدريبية أساسية ومتقدمة بتقدير A.</p>
+        <p class="hero-desc" data-en>Amadeus GDS trained professional with an academic background in Airline Management and Basic &amp; Advanced Amadeus certificates graded A.</p>
+        <div class="hero-buttons">
+          <a class="btn btn-gold" href="mailto:omarvackme@gmail.com" data-ar>✉ تواصل معي</a>
+          <a class="btn btn-gold" href="mailto:omarvackme@gmail.com" data-en>✉ Contact me</a>
+          <button class="btn btn-outline" type="button" onclick="window.print()" data-ar>⤓ طباعة / حفظ PDF</button>
+          <button class="btn btn-outline" type="button" onclick="window.print()" data-en>⤓ Print / Save PDF</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="globe">🌍</div><div class="orbit"></div><div class="orbit-plane">✈</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-strip" id="contact">
+    <div class="container contact-items">
+      <div class="contact-item"><span class="symbol">✉</span><a href="mailto:omarvackme@gmail.com">omarvackme@gmail.com</a></div>
+      <div class="contact-item"><span class="symbol">☎</span><a href="tel:+201031133500" dir="ltr">01031133500</a></div>
+      <div class="contact-item"><span class="symbol">☎</span><a href="tel:+201044971371" dir="ltr">01044971371</a></div>
+      <div class="contact-item"><span class="symbol">⌖</span><span data-ar>دمياط، مصر</span><span data-en>Damietta, Egypt</span></div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="grid">
+      <section class="card span-12 reveal" id="about">
+        <h2 class="section-heading"><span>♙</span><span data-ar>الملخص المهني</span><span data-en>Professional Summary</span></h2>
+        <p class="lead" data-ar>خريج بكالوريوس الدراسات السياحية، تخصص إدارة شركات الطيران، بتقدير عام ممتاز بنسبة 88.08%. حاصل على شهادات تدريبية متخصصة في نظام أماديوس (Amadeus GDS) للمستويين الأساسي والمتقدم بتقدير A من أكاديميات متخصصة في أنظمة الطيران. أمتلك خلفية أكاديمية في مجال السياحة والطيران، ومعرفة بأنظمة حجز الطيران، إلى جانب دراسة اللغتين الإنجليزية والإسبانية. أطمح إلى الانضمام إلى شركة طيران أو وكالة سياحية أو مكتب حجز تذاكر، والمساهمة في تقديم خدمات حجز سفر احترافية وتحقيق رضا العملاء.</p>
+        <p class="lead" data-en>A Tourism Studies graduate specializing in Airline Management, with an Excellent overall grade of 88.08%. Completed specialized Basic and Advanced Amadeus GDS training, both graded A, at aviation training academies. I have an academic background in tourism and aviation, knowledge of airline reservation systems, and studies in English and Spanish. Seeking an opportunity with an airline, travel agency, or ticketing office to contribute to professional travel services and customer satisfaction.</p>
+      </section>
+
+      <section class="card span-7 reveal" id="education">
+        <h2 class="section-heading"><span>🎓</span><span data-ar>المؤهل الدراسي</span><span data-en>Education</span></h2>
+        <div class="degree-title" data-ar>بكالوريوس الدراسات السياحية</div>
+        <div class="degree-title" data-en>Bachelor of Tourism Studies</div>
+        <p class="subtle" data-ar>المعهد العالي للدراسات الفندقية والسياحية – دمياط الجديدة</p>
+        <p class="subtle" data-en>Higher Institute of Hotel &amp; Tourism Studies – New Damietta</p>
+        <p class="subtle" data-ar>مايو 2022</p><p class="subtle" data-en>May 2022</p>
+        <div class="facts">
+          <div class="fact"><b data-ar>التخصص:</b><b data-en>Major:</b> <span data-ar>إدارة شركات الطيران</span><span data-en>Airline Management</span></div>
+          <div class="fact"><b data-ar>التقدير العام:</b><b data-en>Overall grade:</b> ممتاز – 88.08%</div>
+          <div class="fact"><b data-ar>المجموع:</b><b data-en>Total score:</b> 4228 / 4800</div>
+          <div class="fact"><b data-ar>الفرقة الرابعة:</b><b data-en>Final year:</b> ممتاز – 89.33%</div>
+          <div class="fact"><b data-ar>مجموع الفرقة الرابعة:</b><b data-en>Final-year score:</b> 1340 / 1500</div>
+          <div class="fact"><b data-ar>إنجاز:</b><b data-en>Achievement:</b> <span data-ar>شهادة تفوق – دفعة 2022</span><span data-en>Excellence Certificate – Class of 2022</span></div>
+        </div>
+      </section>
+
+      <section class="card span-5 reveal" id="certificates">
+        <h2 class="section-heading"><span>🏅</span><span data-ar>الشهادات المهنية</span><span data-en>Professional Certificates</span></h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <strong>Amadeus Advanced</strong>
+            <div data-ar>الأكاديمية العالمية لأنظمة الطيران (GAAS)</div><div data-en>Global Academy for Aviation Systems (GAAS)</div>
+            <div class="meta" data-ar>28 أغسطس 2024</div><div class="meta" data-en>28 August 2024</div><span class="grade">Grade A</span>
+          </div>
+          <div class="timeline-item">
+            <strong>Amadeus Advanced</strong>
+            <div data-ar>أكاديمية نزيه للتدريب</div><div data-en>Nazih Training Academy</div>
+            <div class="meta" data-ar>22 أغسطس 2024</div><div class="meta" data-en>22 August 2024</div><span class="grade">Grade A</span>
+          </div>
+          <div class="timeline-item">
+            <strong>Amadeus Basic</strong>
+            <div data-ar>أكاديمية نزيه للتدريب</div><div data-en>Nazih Training Academy</div>
+            <div class="meta" data-ar>22 أغسطس 2024</div><div class="meta" data-en>22 August 2024</div><span class="grade">Grade A</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card span-6 reveal" id="skills">
+        <h2 class="section-heading"><span>⚙</span><span data-ar>المهارات المهنية</span><span data-en>Professional Skills</span></h2>
+        <ul class="list">
+          <li data-ar>استخدام نظام أماديوس للحجز (Amadeus GDS) – الأساسي والمتقدم.</li><li data-en>Amadeus GDS – Basic and Advanced training.</li>
+          <li data-ar>أساسيات حجز تذاكر الطيران وإجراءات إصدارها.</li><li data-en>Fundamentals of airline reservations and ticket issuance procedures.</li>
+          <li data-ar>المعرفة الأكاديمية بإدارة شركات الطيران.</li><li data-en>Academic knowledge of airline management.</li>
+          <li data-ar>المعرفة بمجال السياحة وخدمات السفر.</li><li data-en>Knowledge of tourism and travel services.</li>
+          <li data-ar>خدمة العملاء والتواصل الفعّال.</li><li data-en>Customer service and effective communication.</li>
+          <li data-ar>الدقة والانتباه للتفاصيل وسرعة التعلم.</li><li data-en>Accuracy, attention to detail, and quick learning.</li>
+        </ul>
+      </section>
+
+      <section class="card span-6 reveal" id="languages">
+        <h2 class="section-heading"><span>🌐</span><span data-ar>اللغات</span><span data-en>Languages</span></h2>
+        <div class="language-row"><strong data-ar>العربية</strong><strong data-en>Arabic</strong><span data-ar>اللغة الأم</span><span data-en>Native</span></div>
+        <div class="language-row"><strong data-ar>الإنجليزية</strong><strong data-en>English</strong><span>A2 – <span data-ar>مستوى أساسي</span><span data-en>Elementary</span></span></div>
+        <div class="language-row"><strong data-ar>الإسبانية</strong><strong data-en>Spanish</strong><span data-ar>إتمام المستويين الأول والثاني</span><span data-en>Completed Levels 1 &amp; 2</span></div>
+      </section>
+
+      <section class="card span-8 reveal" id="courses">
+        <h2 class="section-heading"><span>📚</span><span data-ar>الدورات اللغوية</span><span data-en>Language Courses</span></h2>
+        <div class="course-columns">
+          <div>
+            <div class="course-title" data-ar>اللغة الإنجليزية</div><div class="course-title" data-en>English Language</div>
+            <ul class="list">
+              <li data-ar>اللغة الإنجليزية العامة – A2، المستويان الثالث والرابع.</li><li data-en>General English A2 – Levels 3 and 4.</li>
+              <li data-ar>Bright Mind House – مايو 2025.</li><li data-en>Bright Mind House – May 2025.</li>
+              <li data-ar>المستوى التمهيدي – المركز الأمريكي للغات (ALC)، أكتوبر 2023 – 78/100.</li><li data-en>Preparatory level – American Language Center (ALC), October 2023 – 78/100.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="course-title" data-ar>اللغة الإسبانية</div><div class="course-title" data-en>Spanish Language</div>
+            <ul class="list">
+              <li data-ar>المستوى الثاني – 30 ساعة تدريبية – 90%.</li><li data-en>Level 2 – 30 training hours – 90%.</li>
+              <li data-ar>المستوى الأول – 30 ساعة تدريبية.</li><li data-en>Level 1 – 30 training hours.</li>
+              <li data-ar>مركز الحاسب العربي (C.A.C) – مارس 2019.</li><li data-en>Arab Computer Center (C.A.C) – March 2019.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card span-4 reveal" id="achievements">
+        <h2 class="section-heading"><span>★</span><span data-ar>الإنجازات الأكاديمية</span><span data-en>Academic Achievements</span></h2>
+        <ul class="list">
+          <li data-ar>التخرج بتقدير ممتاز بنسبة 88.08%.</li><li data-en>Graduated with Excellent grade – 88.08%.</li>
+          <li data-ar>شهادة تفوق خلال سنوات الدراسة.</li><li data-en>Received an academic excellence certificate.</li>
+          <li data-ar>تقدير ممتاز في الفرقة الرابعة بنسبة 89.33%.</li><li data-en>Excellent final-year grade – 89.33%.</li>
+          <li data-ar>تقدير A في دورات أماديوس الأساسية والمتقدمة.</li><li data-en>Grade A in Basic and Advanced Amadeus courses.</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="footer-cta">
+      <div>
+        <h2 data-ar>معاً نحو آفاق أوسع في عالم السفر والسياحة</h2>
+        <h2 data-en>Moving Forward in Travel &amp; Tourism</h2>
+        <p data-ar>أتطلع إلى فرصة مهنية أساهم من خلالها في تقديم تجربة سفر متميزة.</p>
+        <p data-en>Open to opportunities to contribute to an excellent travel experience.</p>
+      </div>
+      <a class="btn btn-gold" href="mailto:omarvackme@gmail.com" data-ar>✉ تواصل معي الآن</a>
+      <a class="btn btn-gold" href="mailto:omarvackme@gmail.com" data-en>✉ Get in touch</a>
+    </section>
+  </main>
+
+  <footer>
+    <span data-ar>© <span id="yearAr"></span> عمر طارق عبد الجواد محمد – جميع الحقوق محفوظة</span>
+    <span data-en>© <span id="yearEn"></span> Omar Tarek Abdel Gawad Mohamed – All rights reserved</span>
+  </footer>
+
+  <script>
+    const body = document.body;
+    const langBtn = document.getElementById('langBtn');
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    function setLanguage(language) {
+      const isEnglish = language === 'en';
+      body.classList.toggle('english', isEnglish);
+      body.lang = isEnglish ? 'en' : 'ar';
+      body.dir = isEnglish ? 'ltr' : 'rtl';
+      langBtn.textContent = isEnglish ? 'العربية' : 'English';
+      langBtn.setAttribute('aria-label', isEnglish ? 'Switch to Arabic' : 'Switch to English');
+      document.title = isEnglish
+        ? 'Omar Tarek Abdel Gawad Mohamed | Airline Ticketing'
+        : 'عمر طارق عبد الجواد محمد | حجز طيران وسياحة';
+      try { localStorage.setItem('omar-cv-language', language); } catch (error) {}
+    }
+
+    langBtn.addEventListener('click', () => {
+      setLanguage(body.classList.contains('english') ? 'ar' : 'en');
+    });
+
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    document.getElementById('yearAr').textContent = new Date().getFullYear();
+    document.getElementById('yearEn').textContent = new Date().getFullYear();
+
+    try {
+      const savedLanguage = localStorage.getItem('omar-cv-language');
+      if (savedLanguage === 'en') setLanguage('en');
+    } catch (error) {}
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+  </script>
+</body>
+</html>
